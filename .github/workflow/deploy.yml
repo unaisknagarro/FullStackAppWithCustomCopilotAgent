@@ -1,0 +1,21 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Build .NET
+        run: dotnet build backend/src/Api
+
+      - name: Build Angular
+        run: |
+          cd frontend/angular-app
+          npm install
+          npm run build

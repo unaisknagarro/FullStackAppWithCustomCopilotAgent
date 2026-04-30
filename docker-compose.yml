@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  api:
+    build: ./backend
+    ports:
+      - "5000:80"
+
+  frontend:
+    build: ./frontend/angular-app
+    ports:
+      - "4200:80"
